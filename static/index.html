@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airline Delay Prediction</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="badge">May 2023 · Hybrid Cloud Deployment</div>
+      <h1>Airline Delay Prediction</h1>
+      <p class="subtitle">
+        Classifier trained on 539,383 flight records — benchmarked CNN, RNN, and LSTM
+        architectures with Scikit-learn baselines, SMOTE preprocessing, and real-time inference.
+      </p>
+      <div class="tech-tags">
+        <span>Python</span>
+        <span>CNN</span>
+        <span>RNN</span>
+        <span>LSTM</span>
+        <span>Scikit-learn</span>
+        <span>SMOTE</span>
+        <span>FastAPI</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Real-Time Delay Prediction</h2>
+        </div>
+        <div class="panel-body">
+          <div id="error-box" class="alert error hidden"></div>
+
+          <form id="predict-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="carrier">Carrier</label>
+                <select id="carrier" required></select>
+              </div>
+              <div class="field">
+                <label for="month">Month</label>
+                <input id="month" type="number" min="1" max="12" value="5" required />
+              </div>
+              <div class="field">
+                <label for="origin">Origin</label>
+                <select id="origin" required></select>
+              </div>
+              <div class="field">
+                <label for="dest">Destination</label>
+                <select id="dest" required></select>
+              </div>
+              <div class="field">
+                <label for="day_of_week">Day of Week</label>
+                <select id="day_of_week" required></select>
+              </div>
+              <div class="field">
+                <label for="distance">Distance (mi)</label>
+                <input id="distance" type="number" min="50" max="5000" value="1240" required />
+              </div>
+              <div class="field">
+                <label for="scheduled_dep_hour">Scheduled Departure Hour</label>
+                <input id="scheduled_dep_hour" type="number" min="0" max="23" value="18" required />
+              </div>
+              <div class="field">
+                <label for="scheduled_arr_hour">Scheduled Arrival Hour</label>
+                <input id="scheduled_arr_hour" type="number" min="0" max="23" value="21" required />
+              </div>
+              <div class="field">
+                <label for="origin_congestion">Origin Congestion (0–1)</label>
+                <input id="origin_congestion" type="number" min="0" max="1" step="0.01" value="0.28" required />
+              </div>
+              <div class="field">
+                <label for="weather_risk">Weather Risk (0–1)</label>
+                <input id="weather_risk" type="number" min="0" max="1" step="0.01" value="0.75" required />
+              </div>
+            </div>
+            <button id="predict-btn" class="btn" type="submit">Predict Delay Risk</button>
+          </form>
+
+          <div id="result-card" class="result-card">
+            <div class="result-label">Delay probability</div>
+            <div id="result-probability" class="probability">—</div>
+            <div>
+              <span id="result-status" class="status-pill">—</span>
+              <span class="result-label"> · Risk: <strong id="result-risk">—</strong> · Model: <strong id="result-model">—</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Model Performance</h2>
+        </div>
+        <div class="panel-body">
+          <div id="metrics-loading" class="loading">Loading metrics…</div>
+          <div id="metrics-content" class="hidden">
+            <div class="stats-grid">
+              <div class="stat">
+                <div id="stat-records" class="value">—</div>
+                <div class="label">Flight records</div>
+              </div>
+              <div class="stat">
+                <div id="stat-accuracy" class="value">—</div>
+                <div class="label">Test accuracy</div>
+              </div>
+              <div class="stat">
+                <div id="stat-recall" class="value">—</div>
+                <div class="label">Delayed-class recall</div>
+              </div>
+              <div class="stat">
+                <div id="stat-model" class="value">—</div>
+                <div class="label">Selected model</div>
+              </div>
+            </div>
+
+            <ul class="bullet-list">
+              <li>Trained and benchmarked CNN, RNN, and LSTM on 539,383 flight records, achieving &gt;90% classification accuracy.</li>
+              <li>Applied SMOTE, normalization, and feature selection; deployed for real-time hybrid-cloud inference.</li>
+            </ul>
+
+            <h3 style="margin:1.25rem 0 0.5rem;font-size:0.9rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Architecture Benchmark</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Accuracy</th>
+                  <th>Recall</th>
+                  <th>F1</th>
+                </tr>
+              </thead>
+              <tbody id="benchmark-body"></tbody>
+            </table>
+
+            <h3 style="margin:1.25rem 0 0.5rem;font-size:0.9rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Top Features</h3>
+            <div id="features"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      Send flight details as JSON to <code>POST /predict</code> · Metrics at <code>GET /metrics</code>
+    </footer>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

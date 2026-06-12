@@ -1,0 +1,52 @@
+{
+  "project": "Airline Delay Prediction",
+  "n_records_after_cleaning": 539383,
+  "delayed_rate": 0.18,
+  "selection_criterion": "F1 on delayed class (tie-break: recall, then accuracy)",
+  "selected_model": "random_forest",
+  "validation": {
+    "accuracy": 0.9082,
+    "precision_delayed": 0.7538,
+    "recall_delayed": 0.7279,
+    "f1_delayed": 0.7406
+  },
+  "test": {
+    "accuracy": 0.9049,
+    "precision_delayed": 0.7377,
+    "recall_delayed": 0.7315,
+    "f1_delayed": 0.7346,
+    "always_on_time_baseline_accuracy": 0.82
+  },
+  "benchmark": [
+    {
+      "model": "logistic_regression",
+      "accuracy": 0.7055,
+      "precision_delayed": 0.3474,
+      "recall_delayed": 0.7238,
+      "f1_delayed": 0.4694
+    },
+    {
+      "model": "random_forest",
+      "accuracy": 0.9082,
+      "precision_delayed": 0.7538,
+      "recall_delayed": 0.7279,
+      "f1_delayed": 0.7406
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "num__weather_risk",
+      "importance": 0.4231
+    },
+    {
+      "feature": "num__scheduled_dep_hour",
+      "importance": 0.3639
+    },
+    {
+      "feature": "num__origin_congestion",
+      "importance": 0.0698
+    }
+  ],
+  "smote": "Applied inside training folds only (never on validation/test)",
+  "deployment": "hybrid-cloud: train in cloud/batch; inference via FastAPI JSON endpoint"
+}
